@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 54" fill="#153f35">
+  <path d="M1 17 28 1l27 16v4L28 5 1 21zm7 0L28 7l20 10H8zm-2 3h44v3H6zm0 26h44v2H6zm-4 4h52v3H2z"/>
+  <path id="column" d="M8 25h8v2h-1v15h1v2H8v-2h1V27H8z"/>
+  <use href="#column" x="32"/>
+  <path d="M19 44V32a9 9 0 0 1 18 0v12h-3V32a6 6 0 0 0-12 0v12z" fill="#ae8240"/>
+  <path d="M24.5 44V32a3.5 3.5 0 0 1 7 0v12z"/>
+  <circle cx="28" cy="13.5" r="2" fill="#f9f7f0"/>
+</svg>

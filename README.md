@@ -1,38 +1,12 @@
-# create-svelte
+# Premier Title & Settlement Co.
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/main/packages/create-svelte).
+The site uses React, TypeScript, and Vite. Install dependencies with `bun install --frozen-lockfile` and run `bun run dev` for local development. Use Node.js 22.12 or newer.
 
-## Creating a project
+- `bun run check` checks TypeScript.
+- `bun run lint` runs Prettier and ESLint.
+- `bun run build` builds the client and renders each page to static HTML.
+- `bun run preview` serves the production build locally.
 
-If you're seeing this, you've probably already done this step. Congrats!
+Deploy the contents of `build/` to a static host with clean URLs enabled. For example, a request for `/services` should serve `services.html`. The page list is in `src/App.tsx`.
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
-
-# create a new project in my-app
-npm create svelte@latest my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+The Qualia loader in `index.html` supplies the quote widget for both “Get an Instant Quote” and “Access Your Closings”. To verify a deployment, check that both actions open the widget and that the page shows the contact dialog when the widget is blocked. Google Analytics is configured in the same HTML template.
