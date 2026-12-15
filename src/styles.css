@@ -428,9 +428,19 @@ details .prose {
 .missing {
   padding-block: 100px;
 }
-.missing a {
-  display: inline-block;
-  margin-top: 32px;
+.missing h1 {
+  max-width: none;
+  font-size: clamp(36px, 6vw, 72px);
+}
+.missing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+.missing p {
+  margin-top: 16px;
+  line-height: 1.6;
 }
 iframe[name='activator'] {
   display: none !important;

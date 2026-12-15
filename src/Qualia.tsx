@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { EmailLink, PhoneLink } from './ContactLinks';
+import { track, type QualiaIntent } from './analytics';
 
 function showWidget() {
   const stage = document.querySelector<HTMLIFrameElement>('iframe[name="stage"]');
@@ -20,6 +21,7 @@ function showWidget() {
 
 export function useQualia() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const intent = useRef<QualiaIntent>('quote');
   const [waiting, setWaiting] = useState(false);
 
   useEffect(() => {
@@ -31,6 +33,7 @@ export function useQualia() {
     const timeout = window.setTimeout(() => {
       setWaiting(false);
       dialog.current?.showModal();
+      track('qualia_unavailable', intent.current);
     }, 3500);
     return () => {
       window.clearInterval(interval);
@@ -38,12 +41,16 @@ export function useQualia() {
     };
   }, [waiting]);
 
-  function open() {
-    if (!waiting && !showWidget()) setWaiting(true);
+  function open(action: QualiaIntent) {
+    if (waiting) return;
+    intent.current = action;
+    track(action === 'quote' ? 'quote_click' : 'closings_click');
+    if (!showWidget()) setWaiting(true);
   }
 
   function retry() {
     dialog.current?.close();
+    track('qualia_retry', intent.current);
     if (showWidget()) return;
 
     const loader = document.getElementById('qualia-quote-widget-loader');

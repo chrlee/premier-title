@@ -1,0 +1,6 @@
+# Keep Cloudflare's default domain and deployment aliases out of search results.
+https://premier-title.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:deployment.premier-title.pages.dev/*
+  X-Robots-Tag: noindex

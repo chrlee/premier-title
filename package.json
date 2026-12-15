@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build && tsx prerender.tsx",
     "preview": "vite preview",
     "check": "tsc --noEmit",
+    "test:seo": "node --test tests/seo.test.mjs",
     "check:watch": "tsc --noEmit --watch",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write ."

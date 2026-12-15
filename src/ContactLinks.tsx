@@ -1,19 +1,24 @@
 import { Mail, Phone } from 'lucide-react';
+import { track } from './analytics';
 
-export function PhoneLink() {
+export const phone = '703-658-7007';
+export const telephone = '+1' + phone.replaceAll('-', '');
+export const email = 'maryann@premiertitleus.com';
+
+export function PhoneLink({ inline = false }: { inline?: boolean }) {
   return (
-    <a href="tel:+17036587007">
-      <Phone size={18} />
-      703-658-7007
+    <a href={`tel:${telephone}`} onClick={() => track('phone_click')}>
+      {!inline && <Phone size={18} />}
+      {phone}
     </a>
   );
 }
 
-export function EmailLink() {
+export function EmailLink({ inline = false }: { inline?: boolean }) {
   return (
-    <a href="mailto:maryann@premiertitleus.com">
-      <Mail size={19} />
-      maryann@premiertitleus.com
+    <a href={`mailto:${email}`} onClick={() => track('email_click')}>
+      {!inline && <Mail size={19} />}
+      {inline ? 'email' : email}
     </a>
   );
 }

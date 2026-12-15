@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import { PhoneLink } from './ContactLinks';
 
 export function Services() {
   return (
@@ -229,8 +230,8 @@ export function Services() {
             we can provide unbiased opinions based on various relevant factors to assist you in your
             selection process. Additionally, we collaborate with surveyors, appraisers, termite
             companies, home warranties, construction companies, and various other professionals.
-            When you require a referral, please don't hesitate to contact us at{' '}
-            <a href="tel:+17036587007">703-658-7007</a>.
+            When you require a referral, please don't hesitate to contact us at <PhoneLink inline />
+            .
           </p>
         </div>
       </details>

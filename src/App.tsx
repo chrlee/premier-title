@@ -3,16 +3,64 @@ import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { Documents, KeyOrnament, Landmark, Quill } from './Artwork';
 import { About, Contact, ENotary, Specialties } from './Information';
 import { Services } from './Services';
-import { EmailLink, PhoneLink } from './ContactLinks';
+import { EmailLink, PhoneLink, phone } from './ContactLinks';
 import { useQualia } from './Qualia';
 
 export const pages = [
-  { path: '/', label: 'Home' },
-  { path: '/services', label: 'Services', title: 'Our Services', component: Services },
-  { path: '/specialties', label: 'Specialties', component: Specialties },
-  { path: '/enotary', label: 'eNotary', title: 'Electronic Notary Service', component: ENotary },
-  { path: '/about', label: 'About', title: 'Our History', component: About },
-  { path: '/contact', label: 'Contact', component: Contact }
+  {
+    path: '/',
+    label: 'Home',
+    title: 'Title & Settlement Services in DC, Maryland & Virginia | Premier Title',
+    description:
+      'Premier Title & Settlement Co. has served DC, Maryland and Virginia since 2006. Explore title insurance and closing services or get an instant quote.'
+  },
+  {
+    path: '/services',
+    label: 'Services',
+    heading: 'Our Services',
+    component: Services,
+    title: 'Title Searches, Title Insurance & Deeds | Premier Title',
+    description:
+      'Learn what a title search covers, compare owner’s and lender’s policies, and explore deed and settlement services for your next closing.',
+    service: 'Title searches, title insurance and settlement services'
+  },
+  {
+    path: '/specialties',
+    label: 'Specialties',
+    component: Specialties,
+    title: 'Commercial Closings & 1031 Exchanges | Premier Title',
+    description:
+      'Explore support for commercial real estate closings, 1031 exchanges, FIRPTA, estate matters and construction loans in DC, Maryland and Virginia.',
+    service: 'Commercial real estate closings and 1031 exchanges'
+  },
+  {
+    path: '/enotary',
+    label: 'eNotary',
+    heading: 'Electronic Notary Service',
+    component: ENotary,
+    title: 'Electronic Notary Services | Premier Title',
+    description:
+      'Find out how electronic notarization works, what identification to prepare and how to contact Premier Title about your document and location.',
+    service: 'Electronic notarization'
+  },
+  {
+    path: '/about',
+    label: 'About',
+    heading: 'Our History',
+    component: About,
+    title: 'About Premier Title & Settlement Co. | Serving the Region Since 2006',
+    description:
+      'Meet the title agent and real estate attorneys supporting Premier Title’s residential and commercial closings in DC, Maryland and Virginia.',
+    schemaType: 'AboutPage'
+  },
+  {
+    path: '/contact',
+    label: 'Contact',
+    component: Contact,
+    title: 'Contact Premier Title & Settlement Co. | Quotes & Closings',
+    description: `Call Maryann Lee at ${phone} or email Premier Title about settlement fees, title insurance, an upcoming closing or electronic notarization.`,
+    schemaType: 'ContactPage'
+  }
 ];
 
 const features = [
@@ -88,7 +136,7 @@ function Header({ path, widget }: { path: string; widget: Widget }) {
             className="portal"
             onClick={() => {
               setExpanded(false);
-              widget.open();
+              widget.open('closings');
             }}
             aria-busy={widget.waiting}
           >
@@ -102,7 +150,7 @@ function Header({ path, widget }: { path: string; widget: Widget }) {
 
 function Quote({ widget }: { widget: Widget }) {
   return (
-    <button className="primary" aria-busy={widget.waiting} onClick={widget.open}>
+    <button className="primary" aria-busy={widget.waiting} onClick={() => widget.open('quote')}>
       {widget.waiting ? 'Loading Qualia…' : 'Get an Instant Quote'} <ArrowRight size={21} />
     </button>
   );
@@ -168,7 +216,7 @@ export function App({ path }: { path: string }) {
             <section className="banner">
               <div className="wrap">
                 <KeyOrnament />
-                <h1>{page.title || page.label}</h1>
+                <h1>{page.heading || page.label}</h1>
               </div>
             </section>
             <div className="wrap inner">
@@ -185,7 +233,12 @@ export function App({ path }: { path: string }) {
         ) : (
           <div className="wrap missing">
             <h1>Page not found</h1>
-            <a href="/">Return home</a>
+            <p>The page may have moved or the link may be outdated.</p>
+            <div className="missing-links">
+              <a href="/">Return home</a>
+              <a href="/services">Our services</a>
+              <a href="/contact">Contact us</a>
+            </div>
           </div>
         )}
       </main>

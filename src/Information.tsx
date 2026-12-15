@@ -31,8 +31,7 @@ export function About() {
       <p>
         Serving Washington, DC, Maryland, and Virginia, Premier has been delivering top-notch
         customer service and we will continue to meet your expectations. For more information or a
-        quote of our fees, please <a href="mailto:maryann@premiertitleus.com">email</a> or call us
-        at <a href="tel:+17036587007">703-658-7007</a>.
+        quote of our fees, please <EmailLink inline /> or call us at <PhoneLink inline />.
       </p>
     </div>
   );

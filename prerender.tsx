@@ -1,13 +1,14 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { renderToString } from 'react-dom/server';
-import { App, pages } from './src/App';
+import { crawlerFiles, pages, renderPage } from './src/seo';
 
 const template = await readFile('build/index.html', 'utf8');
-for (const { path } of pages) {
-  const markup = renderToString(<App path={path} />);
-  const html = template.replace(
-    '<div id="root"></div>',
-    () => `<div id="root" data-path="${path}">${markup}</div>`
-  );
-  await writeFile(`build${path === '/' ? '/index' : path}.html`, html);
+for (const page of pages) {
+  const file = page.path === '/' ? '/index' : page.path;
+  await writeFile(`build${file}.html`, renderPage(template, page));
+}
+
+// A top-level 404 prevents Cloudflare Pages from serving the homepage for unknown URLs.
+await writeFile('build/404.html', renderPage(template));
+for (const [name, contents] of Object.entries(crawlerFiles)) {
+  await writeFile('build/' + name, contents);
 }
